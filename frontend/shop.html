@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop - ecom website</title>
+    <script src="https://kit.fontawesome.com/1245f2e468.js"></script>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .category-filter {
+        text-align: center;
+        margin: 30px 0;
+        padding: 0 80px;
+      }
+      .category-filter button,
+      .sort-filter select {
+        margin: 5px;
+        padding: 10px 20px;
+        background: #fff;
+        border: 2px solid #088178;
+        color: #088178;
+        font-weight: 600;
+        cursor: pointer;
+        border-radius: 4px;
+        transition: 0.3s;
+      }
+      .category-filter button:hover,
+      .category-filter button.active {
+        background: #088178;
+        color: #fff;
+      }
+      .sort-filter {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      .sort-filter select {
+        padding: 10px 15px;
+        font-size: 14px;
+      }
+      /* Size Selection Modal */
+      .size-modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+      }
+      .size-modal-content {
+        background-color: #fff;
+        margin: 15% auto;
+        padding: 30px;
+        border-radius: 10px;
+        width: 90%;
+        max-width: 400px;
+        text-align: center;
+      }
+      .size-modal h3 {
+        margin-bottom: 20px;
+        color: #088178;
+      }
+      .size-options {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin: 20px 0;
+      }
+      .size-btn {
+        padding: 10px 20px;
+        border: 2px solid #088178;
+        background: #fff;
+        color: #088178;
+        cursor: pointer;
+        border-radius: 4px;
+        font-weight: 600;
+        transition: 0.3s;
+      }
+      .size-btn:hover,
+      .size-btn.selected {
+        background: #088178;
+        color: #fff;
+      }
+      .modal-buttons {
+        margin-top: 20px;
+      }
+      .modal-buttons button {
+        margin: 0 10px;
+        padding: 10px 30px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .btn-add {
+        background: #088178;
+        color: #fff;
+      }
+      .btn-cancel {
+        background: #e74c3c;
+        color: #fff;
+      }
+    </style>
+  </head>
+
+  <body>
+    <section id="header">
+      <a href="index.html"
+        ><img src="img.png/logo.png" class="logo" alt=""
+      /></a>
+
+      <div>
+        <ul id="navbar">
+          <li><a href="index.html">Home</a></li>
+          <li><a class="active" href="shop.html">Shop</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li id="lg-bag">
+            <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i></a>
+          </li>
+          <li>
+            <a href="login.html"><i class="fa-solid fa-user"></i> Sign In</a>
+          </li>
+          <a href="#" id="close"><i class="fa-solid fa-xmark"></i></a>
+        </ul>
+      </div>
+      <div id="mobile">
+        <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i></a>
+        <a href="login.html"><i class="fa-solid fa-user"></i></a>
+        <i id="bar" class="fas fa-outdent"></i>
+      </div>
+    </section>
+
+    <section id="page-header">
+      <h2>Explore Yourself: One Thread At A Time</h2>
+      <p>Save more with coupons & Upto 70% off!</p>
+    </section>
+
+    <!-- Category Filter -->
+    <div class="category-filter">
+      <button class="active" onclick="filterByCategory('all')">
+        All Products
+      </button>
+      <button onclick="filterByCategory('Shirts')">Shirts</button>
+      <button onclick="filterByCategory('Pants')">Pants</button>
+      <button onclick="filterByCategory('Shorts')">Shorts</button>
+      <button onclick="filterByCategory('Tops')">Tops & Blouses</button>
+    </div>
+
+    <!-- Sort Filter -->
+    <div class="sort-filter">
+      <label>Sort By: </label>
+      <select onchange="sortProducts(this.value)">
+        <option value="">Default</option>
+        <option value="price_asc">Price: Low to High</option>
+        <option value="price_desc">Price: High to Low</option>
+        <option value="popularity">Popularity</option>
+      </select>
+    </div>
+
+    <section id="product1" class="section-p1">
+      <h2 id="category-title">All Products</h2>
+      <div class="pro-container" id="products-container">
+        <p style="text-align: center; width: 100%; padding: 20px">
+          Loading products...
+        </p>
+      </div>
+    </section>
+
+    <!-- Size Selection Modal -->
+    <div id="sizeModal" class="size-modal">
+      <div class="size-modal-content">
+        <h3>Select Size</h3>
+        <p id="modal-product-name"></p>
+        <div class="size-options" id="size-options">
+          <!-- Sizes will be added here -->
+        </div>
+        <div class="modal-buttons">
+          <button class="btn-add" onclick="confirmAddToCart()">
+            Add to Cart
+          </button>
+          <button class="btn-cancel" onclick="closeSizeModal()">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="pagination" class="section-p1 section-m1">
+      <a href="#">1</a>
+      <a href="#">2</a>
+      <a href="#"><i class="fa-solid fa-arrow-right-long"></i></a>
+    </section>
+
+    <section id="newsletter" class="section-p1 section-m1">
+      <div class="newstext">
+        <h4>Sign Up for Newsletter</h4>
+        <p>
+          Get E-mail updates about our latest shop and
+          <span>special offers!</span>
+        </p>
+      </div>
+      <div class="form">
+        <input type="text" placeholder="Your E-mail Address" />
+        <button class="normal">Sign Up</button>
+      </div>
+    </section>
+
+    <footer class="section-p1">
+      <div class="col">
+        <img class="logo" src="img.png/logo.png" alt="" />
+        <h4>Contact</h4>
+        <p><strong>Address:</strong> 562 Nashik, Maharashtra, India.</p>
+        <p><strong>Phone:</strong> 0253 245 0101 / (+91)912345678</p>
+        <p><strong>Hours:</strong> 10:00 - 18:00, Mon - Sat</p>
+      </div>
+    </footer>
+
+    <script src="api.js"></script>
+    <script>
+      let allProducts = [];
+      let currentCategory = "all";
+      let currentSort = "";
+      let selectedProduct = null;
+      let selectedSize = "M";
+
+      loadProducts();
+
+      async function loadProducts() {
+        const container = document.getElementById("products-container");
+
+        try {
+          const url = currentSort
+            ? `/products?sortBy=${currentSort}`
+            : "/products";
+          const products = await fetch(`http://localhost:5000/api${url}`).then(
+            (r) => r.json()
+          );
+
+          allProducts = products;
+          filterByCategory(currentCategory, false);
+        } catch (error) {
+          console.error("Failed to load products:", error);
+          container.innerHTML = `
+                    <div style="text-align: center; width: 100%; padding: 40px;">
+                        <p style="color: red;">⚠️ Cannot connect to server</p>
+                        <button onclick="loadProducts()" class="normal">Retry</button>
+                    </div>
+                `;
+        }
+      }
+
+      function displayProducts(products) {
+        const container = document.getElementById("products-container");
+        container.innerHTML = "";
+
+        if (products && products.length > 0) {
+          products.forEach((product) => {
+            const productDiv = document.createElement("div");
+            productDiv.className = "pro";
+
+            // Format price properly - handle very large numbers
+            let priceDisplay = parseFloat(product.price).toFixed(2);
+            if (parseFloat(product.price) >= 10000) {
+              priceDisplay = parseFloat(product.price).toLocaleString("en-IN", {
+                style: "currency",
+                currency: "INR",
+                maximumFractionDigits: 0,
+              });
+            } else {
+              priceDisplay = `&#8377;${priceDisplay}`;
+            }
+
+            productDiv.innerHTML = `
+                <img src="${product.image_url}" alt="${
+              product.name
+            }" style="width: 100%; height: 250px; object-fit: cover;">
+                <div class="des">
+                    <span>${product.category || "Fashion"}</span>
+                    <h5 style="min-height: 42px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">${
+                      product.name
+                    }</h5>
+                    <div class="star">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h4 style="word-break: break-word; overflow-wrap: break-word;">${priceDisplay}</h4>
+                    <p style="font-size:12px; margin: 5px 0; color: ${
+                      product.stock_quantity > 0 ? "green" : "red"
+                    }">
+                        ${
+                          product.stock_quantity > 0
+                            ? `In Stock: ${product.stock_quantity}`
+                            : "Out of Stock"
+                        }
+                    </p>
+                </div>
+                <a href="#" onclick="openSizeModal(event, ${
+                  product.product_id
+                }, '${product.name.replace(/'/g, "\\'")}', '${product.sizes}')">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </a>
+            `;
+            container.appendChild(productDiv);
+          });
+        } else {
+          container.innerHTML =
+            '<p style="text-align: center; width: 100%;">No products found</p>';
+        }
+      }
+
+      function filterByCategory(category, updateButton = true) {
+        currentCategory = category;
+
+        if (updateButton) {
+          document
+            .querySelectorAll(".category-filter button")
+            .forEach((btn) => {
+              btn.classList.remove("active");
+            });
+          event.target.classList.add("active");
+        }
+
+        document.getElementById("category-title").textContent =
+          category === "all" ? "All Products" : category;
+
+        const filtered =
+          category === "all"
+            ? allProducts
+            : allProducts.filter((p) => p.category === category);
+
+        displayProducts(filtered);
+      }
+
+      async function sortProducts(sortType) {
+        currentSort = sortType;
+        await loadProducts();
+      }
+
+      function openSizeModal(event, productId, productName, sizes) {
+        event.preventDefault();
+
+        if (!isLoggedIn()) {
+          alert("Please login to add items to cart");
+          window.location.href = "login.html";
+          return;
+        }
+
+        selectedProduct = productId;
+        selectedSize = "M";
+
+        document.getElementById("modal-product-name").textContent = productName;
+
+        const sizeOptions = document.getElementById("size-options");
+        sizeOptions.innerHTML = "";
+
+        const availableSizes = sizes
+          ? sizes.split(",")
+          : ["S", "M", "L", "XL", "XXL"];
+        availableSizes.forEach((size) => {
+          const btn = document.createElement("button");
+          btn.className = "size-btn" + (size === "M" ? " selected" : "");
+          btn.textContent = size;
+          btn.onclick = function () {
+            document
+              .querySelectorAll(".size-btn")
+              .forEach((b) => b.classList.remove("selected"));
+            this.classList.add("selected");
+            selectedSize = size;
+          };
+          sizeOptions.appendChild(btn);
+        });
+
+        document.getElementById("sizeModal").style.display = "block";
+      }
+
+      function closeSizeModal() {
+        document.getElementById("sizeModal").style.display = "none";
+      }
+
+      async function confirmAddToCart() {
+        try {
+          await addToCart(selectedProduct, 1, selectedSize);
+          closeSizeModal();
+          alert(`✓ Product added to cart (Size: ${selectedSize})!`);
+        } catch (error) {
+          alert("Failed to add to cart: " + error.message);
+        }
+      }
+
+      window.onclick = function (event) {
+        const modal = document.getElementById("sizeModal");
+        if (event.target == modal) {
+          closeSizeModal();
+        }
+      };
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>

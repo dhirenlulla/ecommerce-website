@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - E-Commerce Store</title>
+    <script src="https://kit.fontawesome.com/1245f2e468.js"></script>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .login-container {
+        max-width: 500px;
+        margin: 100px auto;
+        padding: 40px;
+        background: #fff;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+      }
+      .login-container h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #088178;
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #222;
+      }
+      .form-group input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #e1e1e1;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+      .form-group input:focus {
+        outline: none;
+        border-color: #088178;
+      }
+      .btn-login {
+        width: 100%;
+        padding: 15px;
+        background-color: #088178;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .btn-login:hover {
+        background-color: #065f56;
+      }
+      .switch-form {
+        text-align: center;
+        margin-top: 20px;
+      }
+      .switch-form a {
+        color: #088178;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .error-message {
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 12px;
+        border-radius: 4px;
+        margin-bottom: 20px;
+        display: none;
+      }
+      .success-message {
+        background-color: #d4edda;
+        color: #155724;
+        padding: 12px;
+        border-radius: 4px;
+        margin-bottom: 20px;
+        display: none;
+      }
+      #signup-form {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <section id="header">
+      <a href="index.html"
+        ><img src="img.png/logo.png" class="logo" alt=""
+      /></a>
+      <div>
+        <ul id="navbar">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a class="active" href="login.html">Login</a></li>
+        </ul>
+      </div>
+      <div id="mobile">
+        <i id="bar" class="fas fa-outdent"></i>
+      </div>
+    </section>
+
+    <div class="login-container">
+      <!-- Login Form -->
+      <div id="login-form">
+        <h2>Login to Your Account</h2>
+        <div class="error-message" id="login-error"></div>
+        <div class="success-message" id="login-success"></div>
+
+        <form onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label>Email Address</label>
+            <input
+              type="email"
+              id="login-email"
+              required
+              placeholder="Enter your email"
+            />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input
+              type="password"
+              id="login-password"
+              required
+              placeholder="Enter your password"
+            />
+          </div>
+          <button type="submit" class="btn-login">Login</button>
+        </form>
+
+        <div class="switch-form">
+          <p>
+            Don't have an account?
+            <a href="#" onclick="showSignup()">Sign Up</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Signup Form -->
+      <div id="signup-form">
+        <h2>Create New Account</h2>
+        <div class="error-message" id="signup-error"></div>
+        <div class="success-message" id="signup-success"></div>
+
+        <form onsubmit="handleSignup(event)">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input
+              type="text"
+              id="signup-name"
+              required
+              placeholder="Enter your name"
+            />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input
+              type="email"
+              id="signup-email"
+              required
+              placeholder="Enter your email"
+            />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input
+              type="tel"
+              id="signup-phone"
+              placeholder="Enter your phone"
+            />
+          </div>
+          <div class="form-group">
+            <label>Address</label>
+            <input
+              type="text"
+              id="signup-address"
+              placeholder="Enter your address"
+            />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input
+              type="password"
+              id="signup-password"
+              required
+              placeholder="Create a password"
+            />
+          </div>
+          <button type="submit" class="btn-login">Sign Up</button>
+        </form>
+
+        <div class="switch-form">
+          <p>
+            Already have an account? <a href="#" onclick="showLogin()">Login</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script>
+      // Check if already logged in
+      if (isLoggedIn()) {
+        window.location.href = "index.html";
+      }
+
+      function showSignup() {
+        document.getElementById("login-form").style.display = "none";
+        document.getElementById("signup-form").style.display = "block";
+      }
+
+      function showLogin() {
+        document.getElementById("signup-form").style.display = "none";
+        document.getElementById("login-form").style.display = "block";
+      }
+
+      async function handleLogin(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("login-email").value;
+        const password = document.getElementById("login-password").value;
+        const errorDiv = document.getElementById("login-error");
+        const successDiv = document.getElementById("login-success");
+
+        errorDiv.style.display = "none";
+        successDiv.style.display = "none";
+
+        try {
+          const result = await login(email, password);
+          localStorage.setItem("token", result.token);
+
+          successDiv.textContent = "Login successful! Redirecting...";
+          successDiv.style.display = "block";
+
+          setTimeout(() => {
+            if (result.is_admin) {
+              window.location.href = "admin.html";
+            } else {
+              window.location.href = "index.html";
+            }
+          }, 1000);
+        } catch (error) {
+          errorDiv.textContent =
+            error.message || "Login failed. Please try again.";
+          errorDiv.style.display = "block";
+        }
+      }
+
+      async function handleSignup(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("signup-name").value;
+        const email = document.getElementById("signup-email").value;
+        const phone = document.getElementById("signup-phone").value;
+        const address = document.getElementById("signup-address").value;
+        const password = document.getElementById("signup-password").value;
+        const errorDiv = document.getElementById("signup-error");
+        const successDiv = document.getElementById("signup-success");
+
+        errorDiv.style.display = "none";
+        successDiv.style.display = "none";
+
+        try {
+          const result = await signup(name, email, password, phone, address);
+          localStorage.setItem("token", result.token);
+
+          successDiv.textContent =
+            "Account created successfully! Redirecting...";
+          successDiv.style.display = "block";
+
+          setTimeout(() => {
+            window.location.href = "index.html";
+          }, 1000);
+        } catch (error) {
+          errorDiv.textContent =
+            error.message || "Signup failed. Please try again.";
+          errorDiv.style.display = "block";
+        }
+      }
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>
