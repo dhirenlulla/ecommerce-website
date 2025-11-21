@@ -1,5 +1,5 @@
 // API Configuration
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://ecommerce-backend-6lyz.onrender.com/api";
 
 // Helper function to get token
 function getToken() {
